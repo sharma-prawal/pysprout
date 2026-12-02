@@ -29,8 +29,48 @@ const STARTER_PROMPTS = [
   'What is a variable?',
   'Hint for this lesson',
   'Why did I get a TypeError?',
-  'Where can I practice quizzes?',
+  'Where are the quizzes?',
 ];
+
+function renderFormattedText(text: string) {
+  // Split fenced ```python ... ``` blocks cleanly so Groq snippets render in crisp dark code boxes
+  const segments = text.split(/(```[\s\S]*?```)/g);
+  return segments.map((seg, i) => {
+    if (seg.startsWith('```') && seg.endsWith('```')) {
+      const inner = seg.replace(/^```[a-zA-Z]*\n?/, '').replace(/```$/, '').trim();
+      return (
+        <pre
+          key={i}
+          style={{
+            margin: '4px 0',
+            padding: '9px 11px',
+            borderRadius: 8,
+            background: '#1D242B',
+            color: '#E8EFF5',
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.78rem',
+            overflowX: 'auto',
+          }}
+        >
+          {inner}
+        </pre>
+      );
+    }
+
+    const parts = seg.split(/(`[^`]+`)/g);
+    return (
+      <div key={i} style={{ whiteSpace: 'pre-wrap' }}>
+        {parts.map((part, j) =>
+          part.startsWith('`') && part.endsWith('`') && part.length > 2 ? (
+            <code key={j}>{part.slice(1, -1)}</code>
+          ) : (
+            <span key={j}>{part}</span>
+          )
+        )}
+      </div>
+    );
+  });
+}
 
 export function AssistantWidget({ context, onNavigate }: AssistantWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -310,7 +350,7 @@ export function AssistantWidget({ context, onNavigate }: AssistantWidgetProps) {
                   gap: '8px',
                 }}
               >
-                <div style={{ whiteSpace: 'pre-wrap' }}>{msg.text}</div>
+                {renderFormattedText(msg.text)}
 
                 {msg.codeExample && (
                   <pre
