@@ -38,6 +38,7 @@ html {
   -webkit-tap-highlight-color: transparent;
   font-size: 16px;
   overscroll-behavior: none;
+  overflow-x: clip;
 }
 
 body {
@@ -50,6 +51,8 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior: none;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Cute ambient dot-grid & sunlit botanical washes */
@@ -290,6 +293,7 @@ code {
   flex: 1;
   width: 100%;
   max-width: 1200px;
+  min-width: 0;
   margin: 0 auto;
   padding: 28px 24px 64px;
 }
@@ -307,6 +311,7 @@ code {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
+  min-width: 0;
 }
 
 .soft-banner {
@@ -432,6 +437,13 @@ code {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 24px;
   align-items: start;
+}
+
+.learn-layout > *,
+.two-col-grid > *,
+.three-col-grid > *,
+.hero-card > * {
+  min-width: 0;
 }
 
 .sticky-workbench {
