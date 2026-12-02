@@ -52,6 +52,76 @@ body {
   overscroll-behavior: none;
 }
 
+/* Cute ambient dot-grid & sunlit botanical washes */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: background 380ms ease;
+}
+
+.ambient-backdrop.mood-meadow {
+  background-color: #FAFBF9;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(196, 232, 211, 0.52) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(254, 240, 206, 0.56) 0%, transparent 38%),
+    radial-gradient(circle at 82% 86%, rgba(215, 229, 255, 0.48) 0%, transparent 42%),
+    radial-gradient(rgba(22, 38, 32, 0.065) 1px, transparent 1px);
+  background-size: auto, auto, auto, 24px 24px;
+}
+
+.ambient-backdrop.mood-peach {
+  background-color: #FFFBF8;
+  background-image:
+    radial-gradient(circle at 14% 16%, rgba(253, 221, 204, 0.58) 0%, transparent 44%),
+    radial-gradient(circle at 86% 14%, rgba(254, 242, 209, 0.62) 0%, transparent 40%),
+    radial-gradient(circle at 84% 84%, rgba(218, 237, 226, 0.48) 0%, transparent 42%),
+    radial-gradient(rgba(120, 62, 42, 0.055) 1px, transparent 1px);
+  background-size: auto, auto, auto, 24px 24px;
+}
+
+.ambient-backdrop.mood-lavender {
+  background-color: #FAFAFE;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(226, 220, 252, 0.58) 0%, transparent 44%),
+    radial-gradient(circle at 88% 18%, rgba(217, 235, 255, 0.56) 0%, transparent 40%),
+    radial-gradient(circle at 80% 85%, rgba(214, 240, 227, 0.45) 0%, transparent 42%),
+    radial-gradient(rgba(45, 42, 92, 0.055) 1px, transparent 1px);
+  background-size: auto, auto, auto, 24px 24px;
+}
+
+.ambient-doodle {
+  position: absolute;
+  opacity: 0.9;
+}
+
+.doodle-tl {
+  top: 64px;
+  left: -28px;
+}
+
+.doodle-br {
+  bottom: 18px;
+  right: -24px;
+}
+
+@media (max-width: 720px) {
+  .doodle-tl {
+    width: 150px;
+    height: 150px;
+    top: 52px;
+    left: -34px;
+  }
+  .doodle-br {
+    width: 150px;
+    height: 150px;
+    bottom: 64px;
+    right: -34px;
+  }
+}
+
 h1, h2, h3, h4 {
   margin: 0;
   color: var(--ink-primary);
@@ -109,6 +179,8 @@ code {
 
 /* App shell */
 .app-shell {
+  position: relative;
+  z-index: 1;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -229,7 +301,9 @@ code {
 
 /* Cards & surfaces */
 .panel {
-  background: var(--bg-surface);
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);

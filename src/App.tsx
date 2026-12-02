@@ -9,9 +9,11 @@ import { ScriptStudioView } from './components/ScriptStudioView';
 import { BugDetectiveView } from './components/BugDetectiveView';
 import { GuideView } from './components/GuideView';
 import { AssistantWidget } from './components/AssistantWidget';
+import { AmbientBackdrop, MOOD_OPTIONS, type BackdropMood } from './components/AmbientBackdrop';
 
 const STORAGE_KEY = 'pysprout_completed_v1';
 const PRACTICE_STORAGE_KEY = 'pysprout_practice_v1';
+const MOOD_STORAGE_KEY = 'pysprout_mood_v1';
 
 const NAV_ITEMS: { id: NavSection; label: string; shortLabel: string; icon: typeof BookOpen }[] = [
   { id: 'learn', label: 'Learn', shortLabel: 'Learn', icon: BookOpen },
@@ -23,6 +25,14 @@ const NAV_ITEMS: { id: NavSection; label: string; shortLabel: string; icon: type
 
 export function App() {
   const [section, setSection] = useState<NavSection>('learn');
+  const [mood, setMood] = useState<BackdropMood>(() => {
+    try {
+      const saved = localStorage.getItem(MOOD_STORAGE_KEY) as BackdropMood | null;
+      return saved && ['meadow', 'peach', 'lavender'].includes(saved) ? saved : 'meadow';
+    } catch {
+      return 'meadow';
+    }
+  });
   const [engineStatus, setEngineStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [lessonContext, setLessonContext] = useState<{
     lessonNumber?: number;
@@ -105,8 +115,19 @@ export function App() {
     []
   );
 
+  const selectMood = (nextMood: BackdropMood) => {
+    setMood(nextMood);
+    try {
+      localStorage.setItem(MOOD_STORAGE_KEY, nextMood);
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
+
   return (
-    <div className="app-shell">
+    <>
+      <AmbientBackdrop mood={mood} />
+      <div className="app-shell">
       {/* Web-First Sticky Top Navigation */}
       <header className="top-header">
         <div className="top-header-inner">
@@ -138,21 +159,57 @@ export function App() {
             })}
           </nav>
 
-          <div className="progress-chip tabular" title="Python engine and lesson progress">
-            <span
-              className="progress-dot"
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div
               style={{
-                background:
-                  engineStatus === 'ready'
-                    ? 'var(--accent-emerald)'
-                    : engineStatus === 'error'
-                      ? 'var(--accent-coral)'
-                      : 'var(--accent-marigold)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                padding: '5px 8px',
+                borderRadius: 999,
+                background: 'var(--bg-surface)',
+                border: '1px solid var(--border-subtle)',
               }}
-            />
-            <span>
-              {completedIds.length}/{LESSONS.length} lessons
-            </span>
+              title="Switch cozy background mood"
+              aria-label="Background mood"
+            >
+              {MOOD_OPTIONS.map((opt) => {
+                const active = mood === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => selectMood(opt.id)}
+                    aria-label={opt.label}
+                    title={opt.label}
+                    style={{
+                      width: 14,
+                      height: 14,
+                      borderRadius: '50%',
+                      background: opt.swatch,
+                      border: active ? '2px solid var(--ink-primary)' : '1px solid rgba(22,38,32,0.18)',
+                    }}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="progress-chip tabular" title="Python engine and lesson progress">
+              <span
+                className="progress-dot"
+                style={{
+                  background:
+                    engineStatus === 'ready'
+                      ? 'var(--accent-emerald)'
+                      : engineStatus === 'error'
+                        ? 'var(--accent-coral)'
+                        : 'var(--accent-marigold)',
+                }}
+              />
+              <span>
+                {completedIds.length}/{LESSONS.length} lessons
+              </span>
+            </div>
           </div>
         </div>
       </header>
@@ -209,7 +266,8 @@ export function App() {
           );
         })}
       </nav>
-    </div>
+      </div>
+    </>
   );
 }
 

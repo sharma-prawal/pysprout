@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { LESSONS } from '../data/lessons';
 import type { PythonRunResult } from '../types';
+import { ConceptCinematic } from './ConceptCinematic';
 import { ConceptToy } from './ConceptToy';
 import { PythonWorkbench } from './PythonWorkbench';
 
@@ -35,6 +36,7 @@ export function LearnView({
 }: LearnViewProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [mode, setMode] = useState<'explore' | 'challenge'>('explore');
+  const [visualMode, setVisualMode] = useState<'cinematic' | 'toy'>('cinematic');
   const [exerciseIdx, setExerciseIdx] = useState(0);
   const [solvedExerciseIds, setSolvedExerciseIds] = useState<string[]>([]);
   const [showHint, setShowHint] = useState(false);
@@ -250,8 +252,58 @@ export function LearnView({
             <p style={{ marginTop: 8, fontSize: '0.93rem', color: 'var(--ink-secondary)' }}>{lesson.analogyBody}</p>
           </div>
 
-          {/* Interactive Toy */}
-          <ConceptToy type={lesson.toy} />
+          {/* Visual Theater: Animated Cinematic or Interactive Toy */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div
+              style={{
+                display: 'inline-grid',
+                gridTemplateColumns: '1fr 1fr',
+                gap: 4,
+                padding: 4,
+                borderRadius: 10,
+                background: 'var(--bg-mint)',
+                border: '1px solid var(--border-subtle)',
+                width: 'fit-content',
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setVisualMode('cinematic')}
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: 7,
+                  fontSize: '0.8rem',
+                  fontWeight: 700,
+                  background: visualMode === 'cinematic' ? '#FFFFFF' : 'transparent',
+                  color: visualMode === 'cinematic' ? 'var(--accent-cobalt)' : 'var(--ink-secondary)',
+                  boxShadow: visualMode === 'cinematic' ? '0 1px 3px rgba(22,38,32,0.08)' : 'none',
+                }}
+              >
+                Watch Story
+              </button>
+              <button
+                type="button"
+                onClick={() => setVisualMode('toy')}
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: 7,
+                  fontSize: '0.8rem',
+                  fontWeight: 700,
+                  background: visualMode === 'toy' ? '#FFFFFF' : 'transparent',
+                  color: visualMode === 'toy' ? 'var(--ink-primary)' : 'var(--ink-secondary)',
+                  boxShadow: visualMode === 'toy' ? '0 1px 3px rgba(22,38,32,0.08)' : 'none',
+                }}
+              >
+                Play With Toy
+              </button>
+            </div>
+
+            {visualMode === 'cinematic' ? (
+              <ConceptCinematic type={lesson.toy} />
+            ) : (
+              <ConceptToy type={lesson.toy} />
+            )}
+          </div>
 
           {/* Key Takeaways */}
           <div>

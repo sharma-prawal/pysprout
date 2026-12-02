@@ -63,41 +63,31 @@ export function PracticeView({ solvedExercises, onSolveExercise }: PracticeViewP
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       {/* Header */}
-      <section className="panel" style={{ padding: '24px 28px', background: '#FFFFFF' }}>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-start',
-            flexWrap: 'wrap',
-            gap: '16px',
-          }}
-        >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                padding: '4px 10px',
-                borderRadius: 999,
-                background: 'var(--accent-marigold-soft)',
-                color: '#8A5600',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                width: 'fit-content',
-              }}
-            >
-              <Trophy size={14} />
-              <span>Quizzes &amp; Extra Exercises</span>
-            </div>
-            <h1 style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2rem)', fontWeight: 800 }}>
-              Test your instincts without any pressure
-            </h1>
-            <p style={{ color: 'var(--ink-secondary)' }}>
-              Quick multiple-choice checks and playful mini-projects to help Python concepts click naturally. Every answer explains the “why” right away.
-            </p>
+      <section className="panel hero-card" style={{ background: 'rgba(255, 255, 255, 0.94)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: '4px 10px',
+              borderRadius: 999,
+              background: 'var(--accent-marigold-soft)',
+              color: '#8A5600',
+              fontSize: '0.8rem',
+              fontWeight: 700,
+              width: 'fit-content',
+            }}
+          >
+            <Trophy size={14} />
+            <span>Quizzes &amp; Extra Exercises</span>
           </div>
+          <h1 style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2rem)', fontWeight: 800 }}>
+            Test your instincts without any pressure
+          </h1>
+          <p style={{ color: 'var(--ink-secondary)' }}>
+            Quick multiple-choice checks and playful mini-projects to help Python concepts click naturally. Every answer explains the “why” right away.
+          </p>
 
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <div className="progress-chip tabular">
@@ -113,61 +103,83 @@ export function PracticeView({ solvedExercises, onSolveExercise }: PracticeViewP
               </span>
             </div>
           </div>
+
+          {/* Mode Switcher */}
+          <div
+            style={{
+              marginTop: 6,
+              display: 'inline-grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: 6,
+              padding: 5,
+              borderRadius: 12,
+              background: 'var(--bg-mint)',
+              border: '1px solid var(--border-subtle)',
+              width: 'fit-content',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setTab('quizzes')}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 7,
+                padding: '9px 18px',
+                borderRadius: 9,
+                fontSize: '0.9rem',
+                fontWeight: 700,
+                background: tab === 'quizzes' ? '#FFFFFF' : 'transparent',
+                color: tab === 'quizzes' ? 'var(--ink-primary)' : 'var(--ink-secondary)',
+                boxShadow: tab === 'quizzes' ? '0 1px 4px rgba(22,38,32,0.08)' : 'none',
+              }}
+            >
+              <HelpCircle size={16} />
+              <span>Quick Quizzes ({QUIZ_QUESTIONS.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('exercises')}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 7,
+                padding: '9px 18px',
+                borderRadius: 9,
+                fontSize: '0.9rem',
+                fontWeight: 700,
+                background: tab === 'exercises' ? '#FFFFFF' : 'transparent',
+                color: tab === 'exercises' ? 'var(--accent-cobalt)' : 'var(--ink-secondary)',
+                boxShadow: tab === 'exercises' ? '0 1px 4px rgba(22,38,32,0.08)' : 'none',
+              }}
+            >
+              <Code2 size={16} />
+              <span>Coding Exercises ({PRACTICE_EXERCISES.length})</span>
+            </button>
+          </div>
         </div>
 
-        {/* Mode Switcher */}
-        <div
-          style={{
-            marginTop: 18,
-            display: 'inline-grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: 6,
-            padding: 5,
-            borderRadius: 12,
-            background: 'var(--bg-mint)',
-            border: '1px solid var(--border-subtle)',
-          }}
-        >
-          <button
-            type="button"
-            onClick={() => setTab('quizzes')}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 7,
-              padding: '9px 18px',
-              borderRadius: 9,
-              fontSize: '0.9rem',
-              fontWeight: 700,
-              background: tab === 'quizzes' ? '#FFFFFF' : 'transparent',
-              color: tab === 'quizzes' ? 'var(--ink-primary)' : 'var(--ink-secondary)',
-              boxShadow: tab === 'quizzes' ? '0 1px 4px rgba(22,38,32,0.08)' : 'none',
-            }}
-          >
-            <HelpCircle size={16} />
-            <span>Quick Quizzes ({QUIZ_QUESTIONS.length})</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('exercises')}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 7,
-              padding: '9px 18px',
-              borderRadius: 9,
-              fontSize: '0.9rem',
-              fontWeight: 700,
-              background: tab === 'exercises' ? '#FFFFFF' : 'transparent',
-              color: tab === 'exercises' ? 'var(--accent-cobalt)' : 'var(--ink-secondary)',
-              boxShadow: tab === 'exercises' ? '0 1px 4px rgba(22,38,32,0.08)' : 'none',
-            }}
-          >
-            <Code2 size={16} />
-            <span>Coding Exercises ({PRACTICE_EXERCISES.length})</span>
-          </button>
+        {/* Cute Practice Garden Illustration */}
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <svg width="230" height="190" viewBox="0 0 230 190" fill="none" role="img" aria-label="Stepping stone garden with cheerful sprout">
+            <rect x="14" y="18" width="202" height="156" rx="22" fill="#EEF4F0" />
+            <ellipse cx="115" cy="144" rx="74" ry="18" fill="#D4E8DC" />
+            <ellipse cx="64" cy="140" rx="22" ry="9" fill="#FFFFFF" stroke="#C5D1CA" strokeWidth="2" />
+            <ellipse cx="115" cy="134" rx="24" ry="10" fill="#FFFFFF" stroke="#C5D1CA" strokeWidth="2" />
+            <ellipse cx="166" cy="142" rx="20" ry="8" fill="#FFFFFF" stroke="#C5D1CA" strokeWidth="2" />
+            <path d="M115 130V86" stroke="#1B7A4B" strokeWidth="5" strokeLinecap="round" />
+            <path d="M115 104C94 102 82 88 84 74C100 72 113 84 115 104Z" fill="#7BC49B" stroke="#162620" strokeWidth="2" />
+            <path d="M115 96C136 94 148 80 146 66C130 64 117 76 115 96Z" fill="#9ED8B7" stroke="#162620" strokeWidth="2" />
+            <circle cx="115" cy="70" r="14" fill="#E59A1A" stroke="#162620" strokeWidth="2" />
+            <circle cx="110" cy="68" r="2" fill="#162620" />
+            <circle cx="120" cy="68" r="2" fill="#162620" />
+            <path d="M110 73C112.5 76 117.5 76 120 73" stroke="#162620" strokeWidth="2" strokeLinecap="round" />
+            <path d="M52 52L55 44L58 52L66 55L58 58L55 66L52 58L44 55L52 52Z" fill="#2457D6" fillOpacity="0.8" />
+            <circle cx="176" cy="54" r="7" fill="#F29AA0" />
+            <circle cx="164" cy="96" r="5" fill="#E59A1A" fillOpacity="0.7" />
+          </svg>
         </div>
       </section>
 

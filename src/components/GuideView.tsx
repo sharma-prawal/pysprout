@@ -35,30 +35,46 @@ export function GuideView() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
       {/* Header */}
-      <section className="panel" style={{ padding: '24px 28px', background: '#FFFFFF' }}>
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            padding: '4px 10px',
-            borderRadius: 999,
-            background: 'var(--bg-mint)',
-            color: 'var(--accent-emerald)',
-            fontSize: '0.8rem',
-            fontWeight: 700,
-            marginBottom: 10,
-          }}
-        >
-          <BookMarked size={14} />
-          <span>Pocket Field Guide</span>
+      <section className="panel hero-card" style={{ background: 'rgba(255, 255, 255, 0.94)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: '4px 10px',
+              borderRadius: 999,
+              background: 'var(--bg-mint)',
+              color: 'var(--accent-emerald)',
+              fontSize: '0.8rem',
+              fontWeight: 700,
+              width: 'fit-content',
+            }}
+          >
+            <BookMarked size={14} />
+            <span>Pocket Field Guide</span>
+          </div>
+          <h1 style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2rem)', fontWeight: 800 }}>
+            Quick Python Cheatsheet &amp; Setup Guide
+          </h1>
+          <p style={{ color: 'var(--ink-secondary)' }}>
+            Forget memorizing syntax! Come back here anytime you want a fast reminder, or when you’re ready to install Python on your own laptop.
+          </p>
         </div>
-        <h1 style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2rem)', fontWeight: 800 }}>
-          Quick Python Cheatsheet &amp; Setup Guide
-        </h1>
-        <p style={{ color: 'var(--ink-secondary)', marginTop: 8 }}>
-          Forget memorizing syntax! Come back here anytime you want a fast reminder, or when you’re ready to install Python on your own laptop.
-        </p>
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <svg width="210" height="165" viewBox="0 0 210 165" fill="none" role="img" aria-label="Pocket field notebook and brass compass">
+            <rect x="14" y="14" width="182" height="138" rx="20" fill="#EEF4F0" />
+            <rect x="44" y="34" width="84" height="100" rx="10" fill="#FFFFFF" stroke="#162620" strokeWidth="2.2" />
+            <rect x="44" y="34" width="16" height="100" rx="4" fill="#CFE3D8" stroke="#162620" strokeWidth="2.2" />
+            <path d="M98 34V66L106 59L114 66V34" fill="#2457D6" stroke="#162620" strokeWidth="2" />
+            <line x1="72" y1="80" x2="112" y2="80" stroke="#9EB4A8" strokeWidth="3" strokeLinecap="round" />
+            <line x1="72" y1="94" x2="104" y2="94" stroke="#9EB4A8" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="148" cy="102" r="24" fill="#E59A1A" stroke="#162620" strokeWidth="2.2" />
+            <circle cx="148" cy="102" r="16" fill="#FFFFFF" stroke="#162620" strokeWidth="1.8" />
+            <path d="M148 90L153 102L148 114L143 102L148 90Z" fill="#2457D6" />
+            <path d="M162 42L165 35L168 42L175 45L168 48L165 55L162 48L155 45L162 42Z" fill="#E59A1A" />
+          </svg>
+        </div>
       </section>
 
       {/* Searchable Cheatsheet */}
