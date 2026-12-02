@@ -526,7 +526,7 @@ function CinematicStage({ type, step }: { type: ToyType; step: number }) {
     { label: '3. Output', detail: '"Lo-Fi Study Beats"' },
   ];
   return (
-    <div style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+    <div style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 8 }}>
       {stages.map((st, idx) => {
         const active = step >= idx;
         const current = step === idx;

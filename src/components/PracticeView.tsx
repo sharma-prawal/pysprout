@@ -115,7 +115,8 @@ export function PracticeView({ solvedExercises, onSolveExercise }: PracticeViewP
               borderRadius: 12,
               background: 'var(--bg-mint)',
               border: '1px solid var(--border-subtle)',
-              width: 'fit-content',
+              width: '100%',
+              maxWidth: '430px',
             }}
           >
             <button
@@ -125,18 +126,18 @@ export function PracticeView({ solvedExercises, onSolveExercise }: PracticeViewP
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: 7,
-                padding: '9px 18px',
+                gap: 6,
+                padding: '9px 10px',
                 borderRadius: 9,
-                fontSize: '0.9rem',
+                fontSize: '0.86rem',
                 fontWeight: 700,
                 background: tab === 'quizzes' ? '#FFFFFF' : 'transparent',
                 color: tab === 'quizzes' ? 'var(--ink-primary)' : 'var(--ink-secondary)',
                 boxShadow: tab === 'quizzes' ? '0 1px 4px rgba(22,38,32,0.08)' : 'none',
               }}
             >
-              <HelpCircle size={16} />
-              <span>Quick Quizzes ({QUIZ_QUESTIONS.length})</span>
+              <HelpCircle size={15} />
+              <span>Quizzes ({QUIZ_QUESTIONS.length})</span>
             </button>
             <button
               type="button"
@@ -145,18 +146,18 @@ export function PracticeView({ solvedExercises, onSolveExercise }: PracticeViewP
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: 7,
-                padding: '9px 18px',
+                gap: 6,
+                padding: '9px 10px',
                 borderRadius: 9,
-                fontSize: '0.9rem',
+                fontSize: '0.86rem',
                 fontWeight: 700,
                 background: tab === 'exercises' ? '#FFFFFF' : 'transparent',
                 color: tab === 'exercises' ? 'var(--accent-cobalt)' : 'var(--ink-secondary)',
                 boxShadow: tab === 'exercises' ? '0 1px 4px rgba(22,38,32,0.08)' : 'none',
               }}
             >
-              <Code2 size={16} />
-              <span>Coding Exercises ({PRACTICE_EXERCISES.length})</span>
+              <Code2 size={15} />
+              <span>Exercises ({PRACTICE_EXERCISES.length})</span>
             </button>
           </div>
         </div>
